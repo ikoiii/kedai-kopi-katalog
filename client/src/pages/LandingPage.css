@@ -1,0 +1,230 @@
+/* --- Modern Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- CSS Variables for Easy Theming --- */
+:root {
+    --bg-color: #FDFBF6;
+    --text-color: #555;
+    --heading-color: #31211B;
+    --accent-color: #D48C6B;
+    --accent-hover: #c97f5f;
+    --card-bg: #FFFFFF;
+    --border-color: #EAEAEA;
+}
+
+/* --- General Reset & Styling --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    font-weight: 300;
+}
+
+h1, h2, h3 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--heading-color);
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 6rem 0;
+}
+
+/* --- Header & Navigation (Aroma Senja Theme) --- */
+.main-header {
+    background-color: transparent;
+    padding: 1.5rem 0;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--heading-color);
+    text-decoration: none;
+}
+
+.main-header nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.main-header nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 0.5rem;
+}
+
+.main-header nav a:hover {
+    color: var(--accent-color);
+}
+
+.nav-button {
+    background-color: var(--accent-color);
+    color: var(--card-bg) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-button:hover {
+    background-color: var(--accent-hover);
+    color: var(--card-bg) !important;
+    transform: translateY(-2px);
+}
+
+/* --- Hero Section with Split Layout --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 120px; /* Offset for absolute header */
+    min-height: 90vh;
+    width: 100%;
+}
+
+.hero-content {
+    flex: 1;
+    padding: 0 2rem;
+    max-width: 600px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 80%;
+    max-width: 450px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    transform: rotate(3deg);
+    transition: all 0.4s ease;
+}
+
+.hero-image img:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+.hero h1 { font-size: 3.5rem; margin-bottom: 1rem; color: var(--heading-color); font-weight: 700; }
+.hero p { font-size: 1.1rem; margin-bottom: 2rem; font-weight: 300; }
+.cta-button {
+    background-color: var(--accent-color);
+    color: var(--card-bg);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+.cta-button:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); background-color: var(--accent-hover); }
+
+/* --- Sections --- */
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
+.menu-card { background: var(--card-bg); border-radius: 15px; overflow: hidden; box-shadow: 0 4px 25px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.menu-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+.menu-card img { width: 100%; height: 220px; object-fit: cover; }
+.menu-card-content { padding: 1.5rem 2rem 2rem; }
+.menu-card-content h3 { margin-bottom: 0.5rem; font-weight: 600; }
+
+#benefits { background-color: var(--card-bg); }
+.benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; text-align: center; }
+.benefit-item .icon { color: var(--accent-color); margin-bottom: 1rem; }
+.benefit-item .icon svg { width: 50px; height: 50px; }
+
+/* --- Scroll Animation --- */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* --- Modal Styling --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; z-index: 1001; }
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal-container { background: var(--card-bg); padding: 2.5rem; border-radius: 15px; width: 90%; max-width: 420px; transform: scale(0.95); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.modal-overlay.active .modal-container { transform: scale(1); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.modal-header h2 { font-size: 1.8rem; }
+.modal-close { font-size: 2rem; cursor: pointer; color: #aaa; line-height: 1; }
+.tab-buttons { display: flex; border-bottom: 1px solid var(--border-color); margin-bottom: 2rem; }
+.tab-button { padding-bottom: 1rem; margin-right: 2rem; border: none; background: none; cursor: pointer; font-size: 1rem; font-weight: 500; color: #aaa; position: relative; }
+.tab-button.active { color: var(--heading-color); }
+.tab-button.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--accent-color); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.form-group { margin-bottom: 1rem; }
+.form-group input { width: 100%; padding: 0.9rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 1rem; font-family: 'Poppins', sans-serif; transition: border-color 0.3s, box-shadow 0.3s; }
+.form-group input:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(212, 140, 107, 0.2); }
+.form-button { width: 100%; padding: 0.9rem; background-color: var(--accent-color); color: var(--card-bg); border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 500; transition: background-color 0.3s; }
+.form-button:hover { background-color: var(--accent-hover); }
+.error-message { color: #d32f2f; text-align: center; margin-top: 1rem; }
+.success-message { color: #388e3c; text-align: center; margin-top: 1rem; }
+
+/* --- Media Queries untuk Responsif --- */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        padding: 4rem 0;
+        text-align: center;
+    }
+
+    .hero-image {
+        display: none; /* Sembunyikan gambar di mobile untuk fokus pada teks */
+    }
+
+    .container {
+        padding: 0 1rem; /* Kurangi padding di mobile */
+    }
+
+    .hero h1 {
+        font-size: 2.5rem; /* Kecilkan judul utama di mobile */
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .main-header nav {
+        display: none; /* Sembunyikan navigasi desktop di mobile */
+    }
+
+    section {
+        padding: 4rem 0; /* Kurangi padding section di mobile */
+    }
+}

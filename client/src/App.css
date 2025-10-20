@@ -1,0 +1,163 @@
+/* --- Modern Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- CSS Variables --- */
+:root {
+  --color-background: #fdfaf7;
+  --color-surface: #ffffff;
+  --color-primary-dark: #4e342e;
+  --color-primary-light: #8d6e63;
+  --color-accent: #a1887f;
+  --color-text: #3e2723;
+  --color-text-secondary: #795548;
+  --font-primary: 'Poppins', sans-serif;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lifted: 0 10px 25px rgba(0, 0, 0, 0.12);
+  --border-color: #e5e5e5;
+}
+
+/* --- App Layout --- */
+.app-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 60px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.app-header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 10px;
+}
+
+.app-header p {
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Product Grid & Card */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* <-- KARTU JADI LEBIH BESAR */
+  gap: 40px;
+}
+.product-card {
+  background-color: var(--color-surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lifted);
+}
+.product-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.product-info {
+  padding: 24px;
+  flex-grow: 1;
+}
+.product-info h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: var(--color-primary-dark);
+}
+.product-info p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+.product-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary-light);
+  margin-top: auto;
+}
+
+/* --- Cart Page --- */
+.cart-container { background-color: var(--color-surface); padding: 40px; border-radius: 16px; box-shadow: var(--shadow-soft); }
+.cart-item { display: grid; grid-template-columns: 80px 1fr auto auto auto; align-items: center; gap: 20px; border-bottom: 1px solid var(--border-color); padding: 25px 0; }
+.cart-item:last-child { border-bottom: none; }
+.cart-item-image { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+.cart-item-details h2 { margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--color-primary-dark); }
+.cart-item-details p { margin: 4px 0 0; color: var(--color-text-secondary); }
+.cart-item-actions { display: flex; align-items: center; gap: 10px; }
+.cart-item-actions button { background-color: #f1f1f1; border: 1px solid #ddd; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
+.cart-item-total { font-weight: 600; font-size: 1.1rem; }
+.cart-item-remove { background: none; border: none; font-size: 1.6rem; color: #bdbdbd; cursor: pointer; transition: color 0.2s; }
+.cart-item-remove:hover { color: #e57373; }
+.cart-summary { margin-top: 40px; text-align: right; }
+.cart-summary h2 { font-size: 1.8rem; color: var(--color-primary-dark); }
+
+/* Detail Page */
+.product-detail-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 20px;
+}
+.product-detail-image {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: var(--shadow-lifted);
+}
+.product-detail-info h1 { font-size: 3rem; color: var(--color-primary-dark); margin: 0 0 15px; }
+.product-detail-desc { font-size: 1.1rem; line-height: 1.8; color: var(--color-text-secondary); }
+.product-detail-price { font-size: 2.2rem; font-weight: 700; color: var(--color-primary-dark); margin: 25px 0; }
+.detail-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.add-to-cart-btn, .back-button, .checkout-button {
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  text-decoration: none;
+  text-align: center;
+}
+.add-to-cart-btn { background-color: var(--color-primary-dark); color: #fff; }
+.back-button { background-color: #f1f1f1; color: var(--color-primary-dark); }
+.checkout-button { background-color: var(--color-primary-dark); color: #fff; display: inline-block; }
+.add-to-cart-btn:hover, .checkout-button:hover { background-color: #000; transform: translateY(-3px); }
+.back-button:hover { background-color: #e0e0e0; transform: translateY(-3px); }
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 960px) {
+  .product-detail-container { grid-template-columns: 1fr; }
+}
+
+/* Styling untuk Admin Layout */
+.admin-layout {
+  display: flex;
+}
+
+.admin-content {
+  flex-grow: 1;
+  padding: 2rem;
+  margin-left: 250px; /* Lebar yang sama dengan sidebar */
+  width: calc(100% - 250px);
+}

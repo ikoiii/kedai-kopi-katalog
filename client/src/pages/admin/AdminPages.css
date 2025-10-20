@@ -1,0 +1,53 @@
+.admin-page {
+    padding: 2rem;
+}
+
+.admin-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.admin-table-container {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.product-form-container {
+     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+     border-radius: 8px;
+}
+
+/* Styling untuk select status */
+.status-badge {
+    border-radius: 20px;
+    padding: 0.3em 0.7em;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    color: #fff;
+}
+
+.status-pending {
+    background-color: #ffc107; /* Kuning */
+    color: #000;
+}
+
+.status-processing {
+    background-color: #0dcaf0; /* Biru Muda */
+}
+
+.status-shipped {
+    background-color: #6c757d; /* Abu-abu */
+}
+
+.status-completed {
+    background-color: #198754; /* Hijau */
+}
+
+.status-cancelled {
+    background-color: #dc3545; /* Merah */
+}

@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Gaya untuk konten utama agar tidak tertutup sidebar */
+.main-content {
+  transition: margin-left 0.3s ease;
+  margin-left: 250px; /* Sesuaikan dengan lebar sidebar */
+  padding: 2rem;
+}
+
+/* Penyesuaian untuk layar kecil */
+@media screen and (max-width: 960px) {
+  .main-content {
+    margin-left: 80px; /* Sesuaikan dengan lebar sidebar yang diciutkan */
+    padding: 1rem;
+  }
+}
+
+/* --- Penyesuaian Layout untuk Sidebar --- */
+.main-content {
+  transition: margin-left var(--transition-speed) ease;
+}
+
+@media (min-width: 961px) {
+  .main-content {
+    margin-left: var(--sidebar-width); /* Ruang untuk sidebar di desktop */
+  }
+}
+
+@media (max-width: 960px) {
+  .main-content {
+    margin-left: var(--sidebar-width-collapsed); /* Ruang untuk sidebar ciut di mobile */
+  }
+}
